@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Starts the databases, monitoring and every Theta Drift app. Ctrl+C stops the apps.
+# Starts the databases, monitoring and every Theta Drift app
 set -e
 cd "$(dirname "$0")/.."
 
 trap 'trap - INT TERM EXIT; kill 0' INT TERM EXIT
 
-# run <folder> <command...>: runs in the background, prefixing each log line with the folder
 run() {
   local dir=$1; shift
   (cd "$dir" && "$@" 2>&1 | sed -l "s/^/[$dir] /") &
